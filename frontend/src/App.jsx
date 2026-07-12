@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { ToastProvider } from './context/ToastContext'
 import { globalCss } from './styles'
 
 import Login from './pages/Login'
@@ -43,10 +44,12 @@ function AppRoutes() {
 export default function App() {
   return (
     <AuthProvider>
-      <style>{globalCss}</style>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <ToastProvider>
+        <style>{globalCss}</style>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </ToastProvider>
     </AuthProvider>
   )
 }

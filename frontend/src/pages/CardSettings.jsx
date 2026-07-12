@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar'
 import { colors, fonts } from '../styles'
 
 const TOGGLE_LABELS = [
+  { key: 'frozen', label: 'Freeze Card', invertColor: true },
   { key: 'online_payment', label: 'Online Payment' },
   { key: 'atm_withdrawals', label: 'ATM Withdraws' },
   { key: 'international', label: 'International' },

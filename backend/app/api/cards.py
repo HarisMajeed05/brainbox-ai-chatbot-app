@@ -68,7 +68,7 @@ async def add_card(payload: CardCreate, current_user: dict = Depends(get_current
         "type": payload.card_type,
         "last4": last4,
         "number_display": spaced,
-        "settings": {"online_payment": True, "atm_withdrawals": True, "international": False},
+        "settings": {"online_payment": True, "atm_withdrawals": True, "international": False, "frozen": False},
         "created_at": datetime.now(timezone.utc),
     }
     result = await cards_collection.insert_one(card_doc)

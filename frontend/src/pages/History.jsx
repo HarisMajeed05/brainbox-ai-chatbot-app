@@ -2,21 +2,36 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import client from '../api/client'
 import Sidebar from '../components/Sidebar'
+import ConfirmModal from '../components/ConfirmModal'
+import { useToast } from '../context/ToastContext'
 import { colors, fonts } from '../styles'
 
 export default function History() {
   const [chats, setChats] = useState([])
+  const [confirmState, setConfirmState] = useState({ open: false, chatId: null })
   const navigate = useNavigate()
+  const { showToast } = useToast()
 
   useEffect(() => {
-    client.get('/chat').then((res) => setChats(res.data)).catch(() => {})
+    client.get('/chat').then((res) => setChats(res.data)).catch(() => showToast('Could not load history', 'error'))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const handleDelete = async (e, chatId) => {
+  const requestDelete = (e, chatId) => {
     e.stopPropagation()
-    if (!window.confirm('Delete this chat?')) return
-    await client.delete(`/chat/${chatId}`)
-    setChats((prev) => prev.filter((c) => c.id !== chatId))
+    setConfirmState({ open: true, chatId })
+  }
+
+  const confirmDelete = async () => {
+    const chatId = confirmState.chatId
+    setConfirmState({ open: false, chatId: null })
+    try {
+      await client.delete(`/chat/${chatId}`)
+      setChats((prev) => prev.filter((c) => c.id !== chatId))
+      showToast('Chat deleted')
+    } catch {
+      showToast('Could not delete this chat', 'error')
+    }
   }
 
   return (
@@ -38,12 +53,22 @@ export default function History() {
                 <div style={styles.itemTitle}>{c.title || 'Untitled chat'}</div>
                 <div style={styles.itemMeta}>{new Date(c.created_at).toLocaleDateString()}</div>
               </div>
-              <button style={styles.deleteBtn} onClick={(e) => handleDelete(e, c.id)}>Delete</button>
+              <button style={styles.deleteBtn} onClick={(e) => requestDelete(e, c.id)}>Delete</button>
             </div>
           ))}
           {chats.length === 0 && <div style={styles.empty}>No conversations yet. Start one from the Assistant page.</div>}
         </div>
       </div>
+
+      <ConfirmModal
+        open={confirmState.open}
+        title="Delete this chat?"
+        message="This conversation will be permanently deleted. This cannot be undone."
+        confirmLabel="Delete Chat"
+        danger
+        onConfirm={confirmDelete}
+        onCancel={() => setConfirmState({ open: false, chatId: null })}
+      />
     </div>
   )
 }

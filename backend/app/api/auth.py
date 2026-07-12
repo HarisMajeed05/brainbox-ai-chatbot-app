@@ -31,7 +31,7 @@ async def _seed_mock_data(user_id: str):
             "type": "physical",
             "last4": "8979",
             "number_display": "5698 5624 6766 8979",
-            "settings": {"online_payment": True, "atm_withdrawals": True, "international": False},
+            "settings": {"online_payment": True, "atm_withdrawals": True, "international": False, "frozen": False},
             "created_at": datetime.now(timezone.utc),
         },
         {
@@ -40,7 +40,7 @@ async def _seed_mock_data(user_id: str):
             "type": "virtual",
             "last4": "1987",
             "number_display": "5562 5568 9577 1987",
-            "settings": {"online_payment": True, "atm_withdrawals": False, "international": True},
+            "settings": {"online_payment": True, "atm_withdrawals": False, "international": True, "frozen": False},
             "created_at": datetime.now(timezone.utc),
         },
     ]

@@ -45,6 +45,7 @@ class CardSettingsUpdate(BaseModel):
     online_payment: Optional[bool] = None
     atm_withdrawals: Optional[bool] = None
     international: Optional[bool] = None
+    frozen: Optional[bool] = None
 
 
 class CardCreate(BaseModel):
